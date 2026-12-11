@@ -58,7 +58,7 @@ const upload = multer({
 if (process.env.VERCEL) {
   app.use('/uploads/products', express.static(uploadDir));
 }
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public')));app.use('/uploads/products', express.static(path.join(__dirname, 'public')));
 
 // Admin Authentication Middleware
 function requireAdmin(req, res, next) {
